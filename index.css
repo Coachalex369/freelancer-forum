@@ -1,0 +1,76 @@
+/* Page centering */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f5f5;
+}
+
+/* Center the whole app */
+#app {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 20px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Title */
+h1 {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+/* Average text */
+p {
+  text-align: center;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+/* Table styling */
+table {
+  width: 100%;
+  border-collapse: collapse; /* 🔥 makes grid lines clean */
+}
+
+/* Grid lines */
+th, td {
+  border: 1px solid #333;
+  padding: 10px;
+  text-align: left;
+}
+
+/* Header styling */
+thead {
+  background: #222;
+  color: white;
+}
+
+/* Zebra striping (optional but nice) */
+tr:nth-child(even) {
+  background: #f2f2f2;
+}
+
+th button {
+  background: none;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+th button:hover {
+  text-decoration: underline;
+}
+
+th button {
+  color: white;        /* 👈 THIS is the key fix */
+  background: none;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+th button:hover {
+  text-decoration: underline;
+}
