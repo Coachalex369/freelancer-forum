@@ -39,7 +39,7 @@ const state = {
 
   // === ADDED WITH HELP ===
   sort: { key: "name", dir: "asc" },
-  filterOccupation: "All"
+  filterOccupation: "All",
 };
 
 state.avgRate = getAverageRate(state.freelancers);
@@ -50,7 +50,7 @@ function getVisibleFreelancers() {
   let list = state.freelancers;
 
   if (state.filterOccupation !== "All") {
-    list = list.filter(f => f.occupation === state.filterOccupation);
+    list = list.filter((f) => f.occupation === state.filterOccupation);
   }
 
   const sorted = [...list];
@@ -105,12 +105,11 @@ function AverageRate(avgRate) {
 }
 
 // === ADDED WITH HELP ===
-// dropdown filter component
-function OccupationFilter() {
+// dropdown filter component + visible count
+function OccupationFilter(visibleCount) {
   const wrapper = document.createElement("div");
 
   const select = document.createElement("select");
-
   const options = ["All", ...OCCUPATIONS];
 
   for (let i = 0; i < options.length; i++) {
@@ -118,10 +117,7 @@ function OccupationFilter() {
     option.value = options[i];
     option.textContent = options[i];
 
-    if (options[i] === state.filterOccupation) {
-      option.selected = true;
-    }
-
+    if (options[i] === state.filterOccupation) option.selected = true;
     select.appendChild(option);
   }
 
@@ -130,7 +126,12 @@ function OccupationFilter() {
     render();
   });
 
-  wrapper.appendChild(select);
+  const count = document.createElement("span");
+  count.textContent = `Showing: ${visibleCount}`;
+  count.style.marginLeft = "12px";
+  count.style.fontWeight = "bold";
+
+  wrapper.append(select, count);
   return wrapper;
 }
 
@@ -139,8 +140,10 @@ function render() {
   state.avgRate = getAverageRate(visible);
 
   const app = document.querySelector("#app");
-  const nameArrow = state.sort.key === "name" ? (state.sort.dir === "asc" ? " ▲" : " ▼") : "";
-  const rateArrow = state.sort.key === "rate" ? (state.sort.dir === "asc" ? " ▲" : " ▼") : "";
+  const nameArrow =
+    state.sort.key === "name" ? (state.sort.dir === "asc" ? " ▲" : " ▼") : "";
+  const rateArrow =
+    state.sort.key === "rate" ? (state.sort.dir === "asc" ? " ▲" : " ▼") : "";
 
   app.innerHTML = `
     <h1>Freelancer Forum</h1>
@@ -159,7 +162,11 @@ function render() {
     </table>
   `;
 
-  app.querySelector("#controls-mount").replaceWith(OccupationFilter());
+  // ✅ FIX: pass visible.length so it isn't undefined
+  app
+    .querySelector("#controls-mount")
+    .replaceWith(OccupationFilter(visible.length));
+
   app.querySelector("#avg-mount").replaceWith(AverageRate(state.avgRate));
   app.querySelector("#rows-mount").replaceWith(FreelancerRows(visible));
 

@@ -74,3 +74,10 @@ th button {
 th button:hover {
   text-decoration: underline;
 }
+
+#controls-mount, #app > div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
